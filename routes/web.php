@@ -60,3 +60,11 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', AdminMiddleware::cla
     Route::post('/bookings/{booking}/reject', [Admin\BookingController::class, 'reject'])->name('bookings.reject');
     Route::get('/report', [Admin\ReportController::class, 'index'])->name('report');
 });
+
+// Menyajikan file upload (foto lapangan, bukti bayar) tanpa perlu storage:link
+Route::get('/storage/{path}', function (string $path) {
+    $base = realpath(storage_path('app/public'));
+    $file = realpath($base . '/' . $path);
+    abort_unless($file && str_starts_with($file, $base) && is_file($file), 404);
+    return response()->file($file);
+})->where('path', '.*');
