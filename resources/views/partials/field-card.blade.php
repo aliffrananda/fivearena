@@ -1,7 +1,7 @@
 <div class="field-card bg-white rounded-2xl shadow-sm hover:shadow-xl transition overflow-hidden flex flex-col" data-floor="{{ $f->floor_type }}">
     <div class="relative h-44">
         @if($f->image)
-            <img src="{{ asset('storage/'.$f->image) }}" class="h-full w-full object-cover" alt="{{ $f->name }}">
+            <img src="{{ asset('images/fields/' . basename($f->image)) }}" class="h-full w-full object-cover" alt="{{ $f->name }}">
         @else
             <div class="h-full w-full flex items-center justify-center" style="background:linear-gradient(135deg,#2C99D6,#7CC3E8 55%,#A4CE8B)">
                 @include('partials.ball', ['class' => 'w-20 h-20 drop-shadow-lg'])

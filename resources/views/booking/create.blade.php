@@ -3,7 +3,7 @@
 @section('content')
 <div class="bg-white rounded shadow p-6">
     @if($field->image)
-        <img src="{{ asset('storage/'.$field->image) }}" alt="{{ $field->name }}" class="w-full h-48 md:h-64 object-cover rounded-xl mb-5">
+        <img src="{{ asset('images/fields/' . basename($field->image)) }}" alt="{{ $field->name }}" class="w-full h-48 md:h-64 object-cover rounded-xl mb-5">
     @endif
     <h1 class="text-2xl font-bold">{{ $field->name }} <span class="text-base font-normal text-gray-500">- Lantai {{ $field->floor_type }}</span></h1>
 
