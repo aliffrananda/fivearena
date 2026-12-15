@@ -68,3 +68,12 @@ Route::get('/storage/{path}', function (string $path) {
     abort_unless($file && str_starts_with($file, $base) && is_file($file), 404);
     return response()->file($file);
 })->where('path', '.*');
+use Illuminate\Support\Facades\Response;
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/storage/{path}', function ($path) {
+    if (!Storage::disk('public')->exists($path)) {
+        abort(404);
+    }
+    return Response::file(Storage::disk('public')->path($path));
+})->where('path', '.*');
