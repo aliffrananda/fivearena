@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 @section('title', 'Detail Booking')
 @section('content')
 @php
@@ -30,7 +30,7 @@
         <table class="w-full text-sm mt-4 border-t">
             <tr><td class="py-1">Sewa lapangan</td><td class="text-right">Rp {{ number_format($booking->field_price,0,',','.') }}</td></tr>
             @foreach($booking->addons as $a)
-                <tr><td class="py-1">{{ $a->name }} × {{ $a->qty }}</td><td class="text-right">Rp {{ number_format($a->subtotal,0,',','.') }}</td></tr>
+                <tr><td class="py-1">{{ $a->name }} Ã— {{ $a->qty }}</td><td class="text-right">Rp {{ number_format($a->subtotal,0,',','.') }}</td></tr>
             @endforeach
             @if($booking->discount > 0)
                 <tr class="text-green-700"><td class="py-1">Diskon poin ({{ number_format($booking->points_used) }} poin)</td><td class="text-right">- Rp {{ number_format($booking->discount,0,',','.') }}</td></tr>
@@ -39,7 +39,7 @@
         </table>
 
         @if($booking->points_earned > 0)
-            <p class="mt-2 text-sm text-green-700">🎉 Kamu mendapat <b>+{{ number_format($booking->points_earned) }} poin</b> dari booking ini.</p>
+            <p class="mt-2 text-sm text-green-700">ðŸŽ‰ Kamu mendapat <b>+{{ number_format($booking->points_earned) }} poin</b> dari booking ini.</p>
         @endif
     </div>
 
@@ -71,8 +71,8 @@
     {{-- ===== Patungan ===== --}}
     @if($booking->split_count)
     <div class="bg-white rounded shadow p-6">
-        <h2 class="font-bold text-lg">🤝 Patungan</h2>
-        <p class="text-sm text-gray-600 mt-1">Dibagi <b>{{ $booking->split_count }} orang</b> ➜ <b>Rp {{ number_format($booking->shareAmount(),0,',','.') }}</b> per orang.
+        <h2 class="font-bold text-lg">ðŸ¤ Patungan</h2>
+        <p class="text-sm text-gray-600 mt-1">Dibagi <b>{{ $booking->split_count }} orang</b> âžœ <b>Rp {{ number_format($booking->shareAmount(),0,',','.') }}</b> per orang.
             Terkumpul <b>{{ $paidCount }}/{{ $booking->split_count }}</b> iuran lunas.</p>
 
         @if($booking->isJoinable())
@@ -104,7 +104,7 @@
                     </tr>
                 @endforeach
                 @for($i = 0; $i < $booking->slotsLeft(); $i++)
-                    <tr class="border-t text-gray-400"><td class="p-2" colspan="4">Slot kosong…</td></tr>
+                    <tr class="border-t text-gray-400"><td class="p-2" colspan="4">Slot kosongâ€¦</td></tr>
                 @endfor
             </tbody>
         </table>
@@ -115,12 +115,12 @@
     {{-- ===== Cari lawan ===== --}}
     @if($booking->is_open_match)
     <div class="bg-white rounded shadow p-6">
-        <h2 class="font-bold text-lg">🥅 Cari Lawan</h2>
-        <p class="text-sm text-gray-600 mt-1">Tim kamu: <b>{{ $booking->team_name }}</b>@if($booking->match_note) — {{ $booking->match_note }}@endif</p>
+        <h2 class="font-bold text-lg">ðŸ¥… Cari Lawan</h2>
+        <p class="text-sm text-gray-600 mt-1">Tim kamu: <b>{{ $booking->team_name }}</b>@if($booking->match_note) â€” {{ $booking->match_note }}@endif</p>
 
         @if($booking->opponent_id)
             <div class="mt-3 p-3 bg-green-50 border border-green-200 rounded text-sm">
-                🎉 <b>Tantangan diterima!</b> Lawan kamu: <b>{{ $booking->opponent_team }}</b> (kontak: {{ $booking->opponent->name }}, {{ $booking->opponent->phone }})
+                ðŸŽ‰ <b>Tantangan diterima!</b> Lawan kamu: <b>{{ $booking->opponent_team }}</b> (kontak: {{ $booking->opponent->name }}, {{ $booking->opponent->phone }})
             </div>
         @elseif($booking->status !== 'confirmed')
             <p class="mt-3 text-sm text-yellow-700">Jadwal kamu akan tampil di daftar "Cari Lawan" setelah booking dikonfirmasi admin.</p>
