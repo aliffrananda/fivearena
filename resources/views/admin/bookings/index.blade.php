@@ -36,7 +36,7 @@
             </td>
             <td class="p-3">{{ $b->booking_date->format('d M Y') }}<br>{{ $b->timeLabel() }}</td>
             <td class="p-3">Rp {{ number_format($b->total_price,0,',','.') }}</td>
-            <td class="p-3">@if($b->payment_proof)<a target="_blank" class="text-blue-600 underline" href="{{ asset('storage/'.$b->payment_proof) }}">Lihat</a>@else - @endif</td>
+            <td class="p-3">@if($b->payment_proof)<a target="_blank" class="text-blue-600 underline" href="{{ url('/bukti-bayar/' . basename($b->payment_proof)) }}">Lihat</a>@else - @endif</td>
             <td class="p-3"><span class="px-2 py-1 rounded text-xs {{ $b->statusColor() }}">{{ $b->statusLabel() }}</span></td>
             <td class="p-3">
                 @if($b->status === 'verifying')
