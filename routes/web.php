@@ -1,3 +1,4 @@
+@'
 <?php
 
 use App\Http\Controllers\Admin;
@@ -61,19 +62,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', AdminMiddleware::cla
     Route::get('/report', [Admin\ReportController::class, 'index'])->name('report');
 });
 
-// Menyajikan file upload (foto lapangan, bukti bayar) tanpa perlu storage:link
+// Menyajikan file upload tanpa perlu storage:link
 Route::get('/storage/{path}', function (string $path) {
     $base = realpath(storage_path('app/public'));
     $file = realpath($base . '/' . $path);
     abort_unless($file && str_starts_with($file, $base) && is_file($file), 404);
     return response()->file($file);
 })->where('path', '.*');
-use Illuminate\Support\Facades\Response;
-use Illuminate\Support\Facades\Storage;
 
-Route::get('/storage/{path}', function ($path) {
-    if (!Storage::disk('public')->exists($path)) {
-        abort(404);
-    }
-    return Response::file(Storage::disk('public')->path($path));
-})->where('path', '.*');
+Route::get('/bukti-bayar/{filename}', function (string $filename) {
+    $safeName = basename($filename);
+    $file = storage_path('app/public/payments/' . $safeName);
+    abort_unless(is_file($file), 404);
+    return response()->file($file);
+});
